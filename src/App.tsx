@@ -431,7 +431,7 @@ export default function App() {
           </div>
 
           <div className="mt-6 text-center text-xs text-zinc-400">
-            Built with Tailwind + Framer Motion • ✨
+            Built with love, from Sefa ✨
           </div>
         </motion.div>
       </div>
