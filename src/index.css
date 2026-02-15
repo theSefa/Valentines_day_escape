@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* Optional: nicer text rendering */
+:root {
+  color-scheme: light;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Soft gradient background + subtle noise */
+.bg-valentine {
+  background:
+    radial-gradient(1200px 700px at 20% 10%, rgba(255, 105, 180, 0.22), transparent 55%),
+    radial-gradient(900px 600px at 90% 25%, rgba(255, 20, 147, 0.16), transparent 60%),
+    radial-gradient(900px 700px at 45% 90%, rgba(255, 182, 193, 0.35), transparent 60%),
+    linear-gradient(180deg, #fff7fb 0%, #ffe9f2 40%, #ffe3ef 100%);
+}
+
+/* Tiny CSS noise (no images needed) */
+.noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0 1px, transparent 1px 2px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 1px, transparent 1px 2px);
+  mix-blend-mode: soft-light;
+  transform: translateZ(0);
+}
+
+/* Heart “float” animation */
+@keyframes floaty {
+  0%   { transform: translateY(0px) rotate(0deg); opacity: 0.55; }
+  50%  { transform: translateY(-18px) rotate(6deg); opacity: 0.75; }
+  100% { transform: translateY(0px) rotate(0deg); opacity: 0.55; }
+}
+.floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+/* A gentle shimmer for the main card border */
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+.shimmer-border {
+  background: linear-gradient(90deg, rgba(255,105,180,0.45), rgba(255,182,193,0.25), rgba(255,105,180,0.45));
+  background-size: 200% 200%;
+  animation: shimmer 6s ease infinite;
+}
