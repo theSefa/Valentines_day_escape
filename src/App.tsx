@@ -102,6 +102,9 @@ export default function App() {
   const [noAttempts, setNoAttempts] = useState(0);
   const [noPos, setNoPos] = useState<Pos>({ x: 0, y: 0 });
   const [hasPlacedNo, setHasPlacedNo] = useState(false);
+  const [photoAvailable, setPhotoAvailable] = useState(true);
+
+  const yesPhoto = "/yes-photo.jpg"; // place your photo in public/yes-photo.jpg
 
   useEffect(() => {
     if (!stageRef.current || !noBtnRef.current || hasPlacedNo) return;
@@ -328,6 +331,30 @@ export default function App() {
                           <span className="font-semibold text-rose-700"> Unlimited forehead kisses</span>, a
                           <span className="font-semibold text-rose-700"> dessert tax</span>, and my best behavior.
                         </p>
+
+                        {photoAvailable ? (
+                          <div className="mt-5 overflow-hidden rounded-3xl bg-white/70 ring-1 ring-rose-100 shadow-[0_18px_50px_rgba(255,20,147,0.18)]">
+                            <div className="relative">
+                              <img
+                                src={yesPhoto}
+                                alt="Us sharing a kiss on date night"
+                                className="aspect-[4/5] w-full object-cover"
+                                onError={() => setPhotoAvailable(false)}
+                              />
+                              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-white/5" />
+                              <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white/90 drop-shadow">
+                                <span>Saved for replaying this moment forever.</span>
+                                <span className="rounded-full bg-white/30 px-3 py-1 font-semibold text-white">
+                                  🥂 Us
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="mt-5 rounded-2xl bg-white/70 px-4 py-3 text-xs text-zinc-600 ring-1 ring-rose-100">
+                            Add the photo as <code>public/yes-photo.jpg</code> to display it here. 💗
+                          </div>
+                        )}
 
                         <div className="mt-4 flex flex-wrap gap-3">
                           <motion.button
